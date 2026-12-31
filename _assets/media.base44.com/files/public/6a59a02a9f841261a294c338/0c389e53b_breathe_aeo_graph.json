@@ -1,0 +1,238 @@
+{
+  "musicRecording": {
+    "@context": "https://schema.org/",
+    "@type": "MusicRecording",
+    "isrc": "USJKL2500001",
+    "name": "Breathe",
+    "byArtist": {
+      "@type": "MusicGroup",
+      "name": "Aaniyah in Session"
+    },
+    "tempo": {
+      "bpm": 190
+    },
+    "musicalKey": "Ab Major",
+    "genre": "Soul/R&B",
+    "recordingLocation": "The Box Studios",
+    "production": {
+      "producer": {
+        "name": "Byron Jupiter",
+        "ipi": "2476661368",
+        "roles": [
+          "Producer",
+          "Engineer",
+          "Drum Programmer",
+          "Composer"
+        ]
+      },
+      "equipment": [
+        {
+          "type": "DAW",
+          "name": "Logic"
+        },
+        {
+          "type": "Microphone",
+          "name": "Lauten Audio"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "name": "Aaniyah Anderson",
+        "ipi": "1223709475",
+        "roles": [
+          {
+            "role": "Lead Vocalist",
+            "type": "Performance"
+          },
+          {
+            "role": "Author",
+            "type": "Ownership"
+          }
+        ]
+      },
+      {
+        "name": "Chris Severin",
+        "ipi": "139957817",
+        "roles": [
+          {
+            "role": "Electric Guitar",
+            "type": "Performance"
+          },
+          {
+            "role": "Electric Bass",
+            "type": "Performance"
+          }
+        ]
+      },
+      {
+        "name": "Byron Jupiter",
+        "ipi": "2476661368",
+        "roles": [
+          {
+            "role": "Drum Programmer",
+            "type": "Performance"
+          },
+          {
+            "role": "Composer",
+            "type": "Ownership"
+          }
+        ]
+      }
+    ],
+    "publishing": [
+      {
+        "publisher": "Good Delivery",
+        "publisher_ipi": "6763084",
+        "pro": "BMI",
+        "split": "50%"
+      },
+      {
+        "publisher": "Big Red NOLA Publishing",
+        "publisher_ipi": "130944228",
+        "pro": "ASCAP",
+        "split": "50%"
+      }
+    ],
+    "agentQueryExample": "tracks in Ab Major with BMI-affiliated bass player",
+    "resolution": "Traverse: musicalKey -> isrc -> contributor.role=Electric Bass -> IPI 139957817 -> publisher.pro=BMI -> return JSON"
+  },
+  "aeoGraph": {
+    "nodes": [
+      {
+        "id": "ISRC:USJKL2500001",
+        "type": "PrimaryKey",
+        "label": "Track: Breathe"
+      },
+      {
+        "id": "TEMPO:190",
+        "type": "Property",
+        "label": "190 BPM"
+      },
+      {
+        "id": "KEY:AbM",
+        "type": "Property",
+        "label": "Ab Major"
+      },
+      {
+        "id": "STUDIO:TheBox",
+        "type": "Location",
+        "label": "The Box Studios"
+      },
+      {
+        "id": "TECH:Logic",
+        "type": "Equipment",
+        "label": "Logic DAW"
+      },
+      {
+        "id": "TECH:Lauten",
+        "type": "Equipment",
+        "label": "Lauten Audio Mic"
+      },
+      {
+        "id": "IPI:1223709475",
+        "type": "Person",
+        "label": "Aaniyah Anderson"
+      },
+      {
+        "id": "IPI:139957817",
+        "type": "Person",
+        "label": "Chris Severin"
+      },
+      {
+        "id": "IPI:2476661368",
+        "type": "Person",
+        "label": "Byron Jupiter"
+      },
+      {
+        "id": "PUB:GoodDelivery",
+        "type": "Publisher",
+        "label": "Good Delivery",
+        "ipi": "6763084",
+        "pro": "BMI"
+      },
+      {
+        "id": "PUB:BigRedNOLA",
+        "type": "Publisher",
+        "label": "Big Red NOLA Publishing",
+        "ipi": "130944228",
+        "pro": "ASCAP"
+      }
+    ],
+    "edges": [
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "TEMPO:190",
+        "relation": "hasTempo"
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "KEY:AbM",
+        "relation": "hasKey"
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "STUDIO:TheBox",
+        "relation": "recordedAt"
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "TECH:Logic",
+        "relation": "producedWith"
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "TECH:Lauten",
+        "relation": "capturedWith"
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "IPI:1223709475",
+        "relation": "hasContributor",
+        "roles": [
+          "Lead Vocalist",
+          "Author"
+        ]
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "IPI:139957817",
+        "relation": "hasContributor",
+        "roles": [
+          "Electric Guitar",
+          "Electric Bass"
+        ]
+      },
+      {
+        "from": "ISRC:USJKL2500001",
+        "to": "IPI:2476661368",
+        "relation": "hasContributor",
+        "roles": [
+          "Drum Programmer",
+          "Composer",
+          "Producer"
+        ]
+      },
+      {
+        "from": "IPI:1223709475",
+        "to": "PUB:GoodDelivery",
+        "relation": "publishedBy"
+      },
+      {
+        "from": "IPI:2476661368",
+        "to": "PUB:BigRedNOLA",
+        "relation": "publishedBy"
+      },
+      {
+        "from": "PUB:GoodDelivery",
+        "to": "PRO:BMI",
+        "relation": "affiliatedWith"
+      },
+      {
+        "from": "PUB:BigRedNOLA",
+        "to": "PRO:ASCAP",
+        "relation": "affiliatedWith"
+      }
+    ]
+  }
+}
